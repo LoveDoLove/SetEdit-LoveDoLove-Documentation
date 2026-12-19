@@ -18,3 +18,4 @@ TODOs.md
 *.timestamp-*.mjs
 samples
 *eskit*
+.cloudflare/

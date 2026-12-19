@@ -1,10 +1,13 @@
 {
+  "type": "module",
   "devDependencies": {
+    "cf": "^1.1.0",
     "vitepress": "^1.6.4"
   },
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
-    "preview": "vitepress preview docs --port 8080"
+    "preview": "vitepress preview docs --port 8080",
+    "deploy": "vitepress build docs && cf deploy docs/.vitepress/dist"
   }
 }
