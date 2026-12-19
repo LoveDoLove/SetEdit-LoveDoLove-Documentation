@@ -31,7 +31,7 @@ The interface comment states that all commands run at the server's own uid, 2000
 
 `server/ILdlStreamCallback.aidl`:
 
-```aidl
+```java
 oneway void onStdout(in String chunk);
 oneway void onStderr(in String chunk);
 oneway void onFinished(in LdlServerResult result);
