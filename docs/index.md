@@ -1,50 +1,53 @@
 ---
-# https://vitepress.dev/reference/default-theme-home-page
 layout: home
 
 hero:
-  name: "SetEdit LoveDoLove Documentation"
-  # text: "SetEdit LoveDoLove Documentation"
-  tagline: Welcome to the SetEdit LoveDoLove documentation
+  name: LDL Ultimate
+  text: Documentation
+  tagline: Android system settings, performance tuning, and a built-in wireless ADB shell
+  image:
+    src: /icon.webp
+    alt: LDL Ultimate icon
   actions:
     - theme: brand
-      text: Documentation
-      link: /features/introduction
-    - theme: secondary
+      text: Get started
+      link: /guide/introduction
+    - theme: alt
+      text: Whitepaper
+      link: /whitepaper/whitepaper
+    - theme: alt
       text: GitHub
       link: https://github.com/LoveDoLove
-    - theme: secondary
-      text: Youtube
-      link: https://www.youtube.com/@lovedolove
 
 features:
-  - title: Shell Terminal
-    details: Execute shell commands with root or ADB permissions, unlocking advanced system functionalities and troubleshooting capabilities.
-
-  - title: Build.prop Editor
-    details: Customize system properties with ease, fine-tuning device configurations for optimal performance and functionality.
-
-  - title: Application Launcher
-    details: Seamlessly manage installed apps, optimize performance, and access advanced app management features, such as boosting, copying package names, and more.
-
-  - title: Hidden Network Activity
-    details: Explore and launch hidden network activities within the device system, providing access to advanced network settings and configurations.
-
-  - title: App Integrated Root Modules
-    details: Flash pre-packaged root modules and execute custom shell scripts directly from the app interface, enhancing device capabilities and customization options.
-
-  - title: Touch Sensitivity Features
-    details: Adjust touch sensitivity settings, including multipress timeout, long press timeout, animator duration scale, and more, for a personalized touchscreen experience.
-
-  - title: Game Driver Features
-    details: Optimize gaming performance with system and game driver options, allowing users to assign specific packages for enhanced performance during gaming sessions.
-
-  - title: FPS Changer
-    details: Customize device display performance by adjusting the frame rate per second (FPS), providing smoother animations and transitions tailored to user preferences.
-
+  - title: Editor Pro
+    details: Edit System, Secure, and Global settings, with search, favorites, undo, and JSON or shell script export.
+    link: /guide/features/editor-pro
+  - title: FPS Control
+    details: Set the refresh rate from 24 to 360 Hz, verify the applied value, and restore defaults.
+    link: /guide/features/fps-control
+  - title: Render Engine
+    details: Switch the global HWUI renderer, enable the game driver or ANGLE for all apps, and re-apply after reboot.
+    link: /guide/features/render-engine
   - title: Virtual RAM
-    details: Modify virtual RAM size effortlessly with a built-in calculator, optimizing device memory allocation and performance for enhanced multitasking capabilities.
-
-  - title: Services
-    details: Manage background processes, clear application cache, control background services, and monitor Shizuku services integration to optimize device performance and resource utilization.
+    details: Resize zRAM, pick the compression algorithm and swappiness, or toggle OEM RAM expansion.
+    link: /guide/features/virtual-ram
+  - title: RAM Cleaner
+    details: Watch live memory use, boost memory, clean per app, and clean automatically when free RAM drops below 20%.
+    link: /guide/features/ram-cleaner
+  - title: Touch Sensitivity
+    details: Tune eight real touch and animation settings with presets and a touch test lab.
+    link: /guide/features/touch-sensitivity
+  - title: Hidden Network
+    details: Scan for hidden access points, join a hidden SSID, and inspect saved networks.
+    link: /guide/features/hidden-network
+  - title: Shell Terminal
+    details: Run an interactive PTY shell on the persistent server, with an ANSI screen and one-tap commands.
+    link: /guide/features/shell-terminal
+  - title: Apps
+    details: Tweak power mode, frame rate cap, render scale, driver, background access, and LDL access for every package.
+    link: /guide/features/apps
+  - title: Modules
+    details: Install signed module zips, run actions, open module WebUIs, and manage modules per tier.
+    link: /guide/features/modules
 ---

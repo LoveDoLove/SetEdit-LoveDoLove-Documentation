@@ -1,109 +1,121 @@
-# SetEdit-LoveDoLove
+<div align="center">
+  <img src="docs/public/icon.webp" alt="LDL Ultimate icon" width="96" height="96" />
+  <h1>LDL Ultimate</h1>
+  <p><strong>Android system settings editor and performance tuning suite, with a built-in wireless ADB shell and root support</strong></p>
+  <p>
+    <a href="README.md">English</a> | <a href="README_zh.md">简体中文</a> | <a href="https://seteditdocs.lovedolove.qzz.io">Documentation</a> | <a href="docs/whitepaper/whitepaper.md">Whitepaper</a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Platform-Android_6.0+_(API_23--36)-3DDC84?logo=android&logoColor=white" alt="Platform" />
+    <img src="https://img.shields.io/badge/Language-Java_21_/_Kotlin_1.9-ED8B00?logo=openjdk&logoColor=white" alt="Language" />
+    <img src="https://img.shields.io/badge/UI-Material_3-00897B?logo=materialdesign&logoColor=white" alt="Material 3" />
+    <img src="https://img.shields.io/badge/Architecture-6_Modules_/_Detached_Daemon-2C2C2C?logo=gradle&logoColor=white" alt="Architecture" />
+    <img src="https://img.shields.io/badge/Docs-MIT-blue" alt="Docs License" />
+  </p>
+</div>
 
-## Introduction
+LDL Ultimate is an Android system configuration and device tuning app for power users, enthusiasts, and developers. It edits System, Secure, and Global settings, changes display refresh rate and GPU renderer, resizes zRAM, tunes touch behavior, inspects installed packages, and opens an interactive shell terminal.
 
-SetEdit LoveDoLove is an all-in-one utility application designed to empower Android users with advanced tools for device customization, optimization, and management. With a comprehensive suite of features, our app provides users with unparalleled control over their device's performance, system settings, and resource utilization.
+Privileged commands run through one of two tiers. The Shell tier pairs the app with Android's own Wireless Debugging (uid 2000) and needs no computer or root. The Root tier uses `su` (uid 0) on rooted devices. Every write is read back from the system to confirm it took effect, and every change has a restore path.
 
-## Key Features
+## Why LDL Ultimate
 
-- **Shell Terminal**: Execute shell commands with root or ADB permissions, unlocking advanced system functionalities and troubleshooting capabilities.
-- **Build.prop Editor**: Customize system properties with ease, fine-tuning device configurations for optimal performance and functionality.
-- **Application Launcher**: Seamlessly manage installed apps, optimize performance, and access advanced app management features, such as boosting, copying package names, and more.
-- **Hidden Network Activity**: Explore and launch hidden network activities within the device system, providing access to advanced network settings and configurations.
-- **App Integrated Root Modules**: Flash pre-packaged root modules and execute custom shell scripts directly from the app interface, enhancing device capabilities and customization options.
-- **Touch Sensitivity Features**: Adjust touch sensitivity settings, including multipress timeout, long press timeout, animator duration scale, and more, for a personalized touchscreen experience.
-- **Game Driver Features**: Optimize gaming performance with system and game driver options, allowing users to assign specific packages for enhanced performance during gaming sessions.
-- **FPS Changer**: Customize device display performance by adjusting the frame rate per second (FPS), providing smoother animations and transitions tailored to user preferences.
-- **Virtual RAM**: Modify virtual RAM size effortlessly with a built-in calculator, optimizing device memory allocation and performance for enhanced multitasking capabilities.
-- **Services**: Manage background processes, clear application cache, control background services, and monitor Shizuku services integration to optimize device performance and resource utilization.
+- **Wireless ADB built in.** On Android 11 and newer you pair once with a six-digit code. The app carries its own mDNS discovery, SPAKE2 pairing, and TLS 1.3 client, so you do not need a computer or a separate ADB tool.
+- **A persistent server instead of one-shot commands.** Privileged work runs through a detached `ldl_server` process that outlives the app and the Wireless Debugging toggle. A watchdog restarts it when it dies.
+- **Two honest tiers.** Shell and Root each get exactly the operations they can perform. The app tells you which tier a feature needs and shows what is missing when a tier is unavailable.
+- **Verified writes.** Setting changes are checked with a read-back. If the value did not stick, the app reports the failure instead of claiming success.
+- **Readable, reversible tweaks.** Refresh rate, touch settings, renderer, and zRAM changes can be restored to the device defaults from the same screen.
+- **Per-app control.** Power mode, frame rate cap, render scale, graphics driver, background restriction, battery exemption, and enable state for every installed package.
+- **Hardened modules.** Install signed module zips that run in the Shell or Root tier, with an RSA signature check, an install-time environment lock, and encrypted WebUI assets.
+- **Shizuku and shell interoperability.** Other apps can request shell access through LDL's exported Shell Provider, and Shizuku-API apps can be served by LDL when Shizuku Compat is enabled.
 
-## Main Features
+## Features
 
-1.  **Internet Optimization**:
+| Area | What you can do | Tier |
+|---|---|---|
+| **Editor Pro** | Browse and edit System, Secure, and Global settings. Read Android properties, Java properties, and environment variables. Search, favorite, add, edit, delete, and export as JSON or a shell script. | In-app reads, Shell or Root to write |
+| **FPS Control** | Set refresh rate from 24 to 360 Hz, read the panel's supported modes, verify the applied value, and restore defaults. | Shell or Root |
+| **Render Engine** | Switch the global HWUI renderer between System default, Skia Vulkan, Skia OpenGL, and legacy OpenGL ES. Enable the game driver or ANGLE for all apps. Re-apply after reboot. | Shell or Root |
+| **Virtual RAM** | Resize zRAM, change the compression algorithm and swappiness, or toggle OEM RAM expansion. | Shell, Root for zRAM |
+| **RAM Cleaner** | Watch live memory use, boost memory, stop background processes per app, and clean automatically when free RAM drops below 20%. | Shell, Root for kernel reclaim |
+| **Touch Sensitivity** | Tune eight real touch and animation settings with presets, plus a touch test lab. | Shell or Root |
+| **Hidden Network** | Scan for hidden access points, join a hidden SSID (Open, OWE, WPA2, WPA3), and inspect saved networks and connected devices. | Shell, Root to join |
+| **Shell Terminal** | Run an interactive PTY shell on the persistent server with an ANSI screen and one-tap commands. | Shell or Root |
+| **Device Details** | Read CPU, memory, storage, battery, display, network, system, and thermal facts from the device. | Shell or Root for full data |
+| **Apps** | Tweak every installed package: power mode, frame rate cap, render scale, driver, background access, battery exemption, and LDL access grants. | Shell or Root |
+| **Modules** | Install module zips, run actions, open a module WebUI, and manage modules on the Shell or Root tier. | Shell or Root |
+| **Settings** | Activate on boot, TCP mode, Watchdog, ADB Root for userdebug builds, Shizuku Compat, and update checks. | Mixed |
 
-    - Monitor and optimize internet connectivity for improved browsing and download speeds.
+## How it works
 
-2.  **CPU Management**:
+LDL Ultimate picks the highest tier the device can provide:
 
-    - Control CPU usage and optimize performance to enhance device responsiveness and battery life.
+| Tier | Source | UID | Typical use |
+|---|---|---|---|
+| **Root** | `su` on a rooted device | 0 | Kernel and sysfs writes, root-only modules |
+| **Shell** | Paired Wireless Debugging | 2000 | General shell commands, settings, modules |
+| **None** | No privileged access | - | Read-only screens |
 
-3.  **GPU Management**:
+When a command runs, the Shell path is tried first through the persistent server, then the direct ADB transport. Root is used only when the Shell path cannot run the command. A real exit code from either backend is final and is never retried on the other backend.
 
-    - Fine-tune GPU settings for better graphics performance in games and multimedia applications.
+## Quick start
 
-4.  **RAM Management**:
+**Requirements**
 
-    - Manage RAM usage to ensure smooth multitasking and efficient memory allocation.
+- Android 6.0 (API 23) or newer. Wireless Debugging pairing needs Android 11 (API 30) or newer.
+- A Shell tier (Wireless Debugging) or a rooted device (Magisk, KernelSU, or APatch).
+- The app is a paid product. Install it from the official store site and complete the one-time device binding on first launch.
 
-5.  **Virtual Memory (VM) Optimization**:
+**Method 1: Wireless ADB (no root, Android 11+)**
 
-    - Optimize virtual memory settings to balance performance and resource usage effectively.
+1. Open the app and go to **Home**.
+2. Tap **Start via Wireless Debugging**, then **Start pairing**.
+3. In Android's notification, enter the six-digit pairing code shown in Developer options.
+4. When the status reads **Paired**, tap **Activate now**.
+5. Open **Toolbox** to see every feature and the tier it needs.
 
-6.  **Kernel Configuration**:
+**Method 2: Root**
 
-    - Access and modify kernel parameters to customize device behavior and performance.
+1. Make sure the root manager grants superuser access to LDL Ultimate.
+2. Open **Home** and tap **Start (for rooted devices)**, or tap **Activate now**.
+3. The Home card shows **Root access** as active.
 
-7.  **Dalvik Configuration**:
+**Method 3: Computer (older devices or first setup)**
 
-    - Fine-tune Dalvik settings for improved app execution and system performance.
+Use **Start by connecting to a computer** on the Home screen to view the ADB command, run it once from a computer, and repeat after each reboot.
 
-8.  **Antiheat Measures**:
+## Documentation
 
-    - Implement measures to prevent device overheating during intensive tasks or extended usage.
+- [Documentation site](https://seteditdocs.lovedolove.qzz.io)
+- [Introduction and getting started](docs/guide/introduction.md)
+- [Feature guides](docs/guide/features/ram-cleaner.md)
+- [Architecture](docs/architecture/overview.md)
+- [Whitepaper (English)](docs/whitepaper/whitepaper.md) and [Whitepaper (简体中文)](docs/whitepaper/whitepaper.zh.md)
+- [Glossary](docs/reference/glossary.md)
 
-9.  **Device Error Fixing**:
+## Build the app from source
 
-    - Identify and resolve common device errors to ensure smooth operation and stability.
+The app source lives in [LoveDoLove/SetEditLoveDoLove](https://github.com/LoveDoLove/SetEditLoveDoLove). Requirements: Android Studio Ladybug 2024.2.1 or newer, JDK 21, Android SDK 36 with Build Tools 36.0.0, NDK 27.0.12077973, and Gradle 8.11.1.
 
-10. **GOS (Game Optimization Service) Maximization**:
+```bash
+./gradlew testDebugUnitTest assembleDebug
+```
 
-    - Maximize gaming performance by optimizing device settings and resources for gaming scenarios.
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-11. **Reboot Speed Enhancement**:
+## Working on this documentation site
 
-    - Speed up device reboot times for faster system restarts and maintenance.
+This repository holds the documentation and the VitePress site that publishes it. It is built with VitePress and deployed to Cloudflare Workers Static Assets.
 
-12. **Gaming Debugging Tools**:
+```bash
+pnpm install
+pnpm dev       # local preview at http://localhost:5173
+pnpm build     # production build into docs/.vitepress/dist
+pnpm deploy    # build and deploy to Cloudflare
+```
 
-    - Access advanced debugging tools to troubleshoot gaming issues and optimize gameplay experiences.
-
-13. **Private Codes Access**:
-
-    - Access hidden or private codes to unlock additional features and customization options.
-
-14. **Storage and Filesystem Tweaking**:
-
-    - Optimize storage and filesystem settings for improved performance and data management.
-
-15. **Phone Trimmer**:
-
-    - Trim unnecessary files and processes to free up storage space and enhance device performance.
-
-16. **Touch Sensitivity Tweaking**:
-
-    - Adjust touch sensitivity settings for a more responsive and personalized touchscreen experience.
-
-17. **GPU Boosting**:
-
-    - Boost GPU performance for enhanced graphics rendering and smoother visual experiences.
-
-18. **Speaker Tweaking**:
-    - Customize speaker settings for optimal audio output and sound quality.
-
-## Why Choose SetEdit LoveDoLove?
-
-SetEdit LoveDoLove stands out as a comprehensive solution for users seeking to maximize the potential of their Android devices. Whether you're a power user, enthusiast, or casual user, our app offers a user-friendly interface and powerful features to meet your customization, optimization, and management needs.
-
-Take control of your Android experience like never before with SetEdit LoveDoLove. Download now and unlock the full potential of your device.
-
-## Contributing
-
-We welcome contributions to improve the project. Please fork this repository and submit pull requests with your changes.
+See [AGENTS.md](AGENTS.md) for the repository guide and [docs/contributing.md](docs/contributing.md) for how to propose changes.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
-## Contact
-
-For any questions or feedback, please contact [LoveDoLove](https://github.com/LoveDoLove).
+The documentation site in this repository is released under the [MIT License](LICENSE). LDL Ultimate itself is distributed under its own End User License Agreement in the app repository.
