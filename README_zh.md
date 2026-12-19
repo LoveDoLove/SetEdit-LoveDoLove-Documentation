@@ -3,7 +3,7 @@
   <h1>LDL Ultimate</h1>
   <p><strong>Android 系统设置编辑与性能调优工具，内置无线 ADB Shell 与 Root 支持</strong></p>
   <p>
-    <a href="README.md">English</a> | <a href="README_zh.md">简体中文</a> | <a href="https://seteditdocs.lovedolove.qzz.io">文档站点</a> | <a href="docs/whitepaper/whitepaper.zh.md">白皮书</a>
+    <a href="README.md">English</a> | <a href="README_zh.md">简体中文</a> | <a href="https://docs.lovedolove.qzz.io">文档站点</a> | <a href="docs/whitepaper/whitepaper.zh.md">白皮书</a>
   </p>
   <p>
     <img src="https://img.shields.io/badge/Platform-Android_6.0+_(API_23--36)-3DDC84?logo=android&logoColor=white" alt="Platform" />
@@ -86,7 +86,7 @@ LDL Ultimate 会选用设备能够提供的最高层级：
 
 ## 文档
 
-- [文档站点](https://seteditdocs.lovedolove.qzz.io)
+- [文档站点](https://docs.lovedolove.qzz.io)
 - [简介与快速开始](docs/guide/introduction.md)
 - [功能指南](docs/guide/features/ram-cleaner.md)
 - [架构说明](docs/architecture/overview.md)

@@ -3,7 +3,7 @@
   <h1>LDL Ultimate</h1>
   <p><strong>Android system settings editor and performance tuning suite, with a built-in wireless ADB shell and root support</strong></p>
   <p>
-    <a href="README.md">English</a> | <a href="README_zh.md">简体中文</a> | <a href="https://seteditdocs.lovedolove.qzz.io">Documentation</a> | <a href="docs/whitepaper/whitepaper.md">Whitepaper</a>
+    <a href="README.md">English</a> | <a href="README_zh.md">简体中文</a> | <a href="https://docs.lovedolove.qzz.io">Documentation</a> | <a href="docs/whitepaper/whitepaper.md">Whitepaper</a>
   </p>
   <p>
     <img src="https://img.shields.io/badge/Platform-Android_6.0+_(API_23--36)-3DDC84?logo=android&logoColor=white" alt="Platform" />
@@ -86,7 +86,7 @@ Use **Start by connecting to a computer** on the Home screen to view the ADB com
 
 ## Documentation
 
-- [Documentation site](https://seteditdocs.lovedolove.qzz.io)
+- [Documentation site](https://docs.lovedolove.qzz.io)
 - [Introduction and getting started](docs/guide/introduction.md)
 - [Feature guides](docs/guide/features/ram-cleaner.md)
 - [Architecture](docs/architecture/overview.md)
