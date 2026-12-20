@@ -33,7 +33,7 @@ Privileged commands run through one of two tiers. The Shell tier pairs the app w
 
 | Area | What you can do | Tier |
 |---|---|---|
-| **Editor Pro** | Browse and edit System, Secure, and Global settings. Read Android properties, Java properties, and environment variables. Search, favorite, add, edit, delete, and export as JSON or a shell script. | In-app reads, Shell or Root to write |
+| **Editor Pro** | Browse and edit System, Secure, and Global settings with write verification, undo, sensitive-key warnings, ranked search, sort modes, and favorites. Read Android properties, Java properties, and environment variables. Import and export as JSON or a shell script. | Shell or Root for settings tables; Props, Java, and Env read in-app |
 | **FPS Control** | Set refresh rate from 24 to 360 Hz, read the panel's supported modes, verify the applied value, and restore defaults. | Shell or Root |
 | **Render Engine** | Switch the global HWUI renderer between System default, Skia Vulkan, Skia OpenGL, and legacy OpenGL ES. Enable the game driver or ANGLE for all apps. Re-apply after reboot. | Shell or Root |
 | **Virtual RAM** | Resize zRAM, change the compression algorithm and swappiness, or toggle OEM RAM expansion. | Shell, Root for zRAM |

@@ -33,7 +33,7 @@ LDL Ultimate 是一款 Android 系统设置编辑与性能调校应用。它可�
 | [FPS Control](/guide/features/fps-control) | Shell 或 Root |
 | [Render Engine](/guide/features/render-engine) | Shell 或 Root |
 | [Virtual RAM](/guide/features/virtual-ram) | Shell；写入 zRAM 需要 Root |
-| [Editor Pro](/guide/features/editor-pro) | 应用内读取；写入需要 Shell 或 Root |
+| [Editor Pro](/guide/features/editor-pro) | 设置表需要 Shell 或 Root；Props、Java 和 Env 在应用内读取 |
 | [Touch Sensitivity](/guide/features/touch-sensitivity) | Shell 或 Root |
 | [Hidden Network](/guide/features/hidden-network) | Shell；加入网络需要 Root |
 | [Shell Terminal](/guide/features/shell-terminal) | Shell 或 Root |

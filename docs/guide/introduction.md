@@ -33,7 +33,7 @@ The app has five bottom navigation tabs.
 | [FPS Control](features/fps-control.md) | Shell or Root |
 | [Render Engine](features/render-engine.md) | Shell or Root |
 | [Virtual RAM](features/virtual-ram.md) | Shell; Root for zRAM writes |
-| [Editor Pro](features/editor-pro.md) | In-app reads; Shell or Root to write |
+| [Editor Pro](features/editor-pro.md) | Shell or Root for settings tables; Props, Java, and Env read in-app |
 | [Touch Sensitivity](features/touch-sensitivity.md) | Shell or Root |
 | [Hidden Network](features/hidden-network.md) | Shell; Root to join a network |
 | [Shell Terminal](features/shell-terminal.md) | Shell or Root |

@@ -33,7 +33,7 @@ LDL Ultimate 是一款面向高级用户、爱好者和开发者的 Android 系�
 
 | 模块 | 你可以做什么 | 所需层级 |
 |---|---|---|
-| **Editor Pro** | 浏览并编辑 System、Secure、Global 设置，查看 Android 属性、Java 属性和环境变量；支持搜索、收藏、新增、编辑、删除，以及导出为 JSON 或 Shell 脚本。 | 读取在应用内完成，写入需要 Shell 或 Root |
+| **Editor Pro** | 浏览并编辑 System、Secure、Global 设置，支持写入校验、撤销和敏感键警告；搜索按匹配度排序，可切换排序方式并筛选收藏；查看 Android 属性、Java 属性和环境变量；支持以 JSON 或 Shell 脚本导入导出。 | 设置表需要 Shell 或 Root；Props、Java 和 Env 在应用内读取 |
 | **FPS Control** | 在 24 到 360 Hz 之间设置刷新率，读取面板支持的模式，校验写入结果，并可恢复默认值。 | Shell 或 Root |
 | **Render Engine** | 在系统默认、Skia Vulkan、Skia OpenGL 和旧版 OpenGL ES 之间切换全局 HWUI 渲染器；为所有应用启用游戏驱动或 ANGLE；支持重启后重新应用。 | Shell 或 Root |
 | **Virtual RAM** | 调整 zRAM 大小、压缩算法和 swappiness，或开关厂商的 RAM 扩展。 | Shell，zRAM 需要 Root |

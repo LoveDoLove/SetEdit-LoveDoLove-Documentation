@@ -21,7 +21,7 @@ hero:
 
 features:
   - title: Editor Pro
-    details: Edit System, Secure, and Global settings, with search, favorites, undo, and JSON or shell script export.
+    details: Edit System, Secure, and Global settings with write verification, ranked search, sort modes, favorites, undo, and JSON or shell script import and export.
     link: /guide/features/editor-pro
   - title: FPS Control
     details: Set the refresh rate from 24 to 360 Hz, verify the applied value, and restore defaults.
